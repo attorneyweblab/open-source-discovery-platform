@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -20,6 +21,22 @@ export default function Projects() {
 
   return (
     <div className="page">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          itemListElement: projects.map((project, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": "SoftwareSourceCode",
+              name: project.name,
+              description: project.description,
+              codeRepository: project.repoUrl,
+            },
+          })),
+        }}
+      />
       <div className="page-header">
         <h1>Open Source Projects</h1>
         <p className="mx-auto mt-3 max-w-2xl text-black/75">
