@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { listingIssueUrl } from "@/lib/site";
@@ -5,6 +6,7 @@ import { listingIssueUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "What can be listed",
 };
+
 export default function Guidelines() {
   return (
     <div className="page">
@@ -16,7 +18,7 @@ export default function Guidelines() {
         </p>
       </div>
 
-      <h2>A project needs</h2>
+      <h2>Must have</h2>
       <ul>
         <li>A public GitHub repository.</li>
         <li>An open source licence.</li>
@@ -24,24 +26,25 @@ export default function Guidelines() {
           A contributing guide (for example a <code>CONTRIBUTING.md</code>{" "}
           file).
         </li>
+        <li>Real code, not a placeholder or an empty demo.</li>
+        <li>No spam, malware or harmful content.</li>
+      </ul>
+
+      <h2>Good to have</h2>
+      <ul>
         <li>A Code of Conduct.</li>
         <li>
-          At least one open issue labelled <code>good first issue</code> or{" "}
+          An open issue labelled <code>good first issue</code> or{" "}
           <code>help wanted</code>.
         </li>
         <li>
           Recent activity: a commit, or a reply to an issue, in the last 3
           months.
         </li>
-        <li>
-          To be a real project: something with code, not a placeholder or an
-          empty demo.
-        </li>
-        <li>No spam, malware or harmful content.</li>
       </ul>
       <p>
-        These requirements are checked when a project is listed, alongside the
-        star guide below.
+        The site owner decides case by case. A project that&apos;s missing
+        something from &quot;Good to have&quot; can still be listed.
       </p>
 
       <h2>Smaller projects only</h2>
