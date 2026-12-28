@@ -1,8 +1,19 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+import { siteDescription, siteName, siteUrl } from "@/lib/site";
 
 export default function Home() {
   return (
     <div className="page">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: siteName,
+          url: siteUrl,
+          description: siteDescription,
+        }}
+      />
       <div className="page-header">
         <h1>Find small open source projects that need contributors</h1>
         <p className="mb-8">

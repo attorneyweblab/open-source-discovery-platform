@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectTags } from "@/components/ProjectTags";
@@ -49,10 +50,17 @@ export async function ProjectDetails({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c"),
+      <JsonLd data={breadcrumbs} />
+
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "SoftwareSourceCode",
+          name: project.name,
+          description: project.description,
+          codeRepository: project.repoUrl,
+          url: `${siteUrl}${getProjectPath(project)}`,
+          keywords: project.topics,
         }}
       />
       <nav aria-label="Breadcrumb" className="mb-4 text-sm">
