@@ -1,10 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { listingIssueUrl } from "@/lib/site";
+import { ListingRequirements } from "@/components/submit/ListingRequirements";
+import { feedAlternates, listingIssueUrl, sharedOpenGraph } from "@/lib/site";
+
+const description =
+  "What a project needs to be listed here, such as an open source licence and a contributing guide, and what's good to have.";
 
 export const metadata: Metadata = {
   title: "What can be listed",
+  description,
+  alternates: { canonical: "/guidelines", ...feedAlternates },
+  openGraph: {
+    ...sharedOpenGraph,
+    url: "/guidelines",
+    title: "What can be listed",
+    description,
+  },
 };
+
 export default function Guidelines() {
   return (
     <div className="page">
@@ -16,37 +29,15 @@ export default function Guidelines() {
         </p>
       </div>
 
-      <h2>A project needs</h2>
-      <ul>
-        <li>A public GitHub repository.</li>
-        <li>An open source licence.</li>
-        <li>
-          A contributing guide (for example a <code>CONTRIBUTING.md</code>{" "}
-          file).
-        </li>
-        <li>A Code of Conduct.</li>
-        <li>
-          At least one open issue labelled <code>good first issue</code> or{" "}
-          <code>help wanted</code>.
-        </li>
-        <li>
-          Recent activity: a commit, or a reply to an issue, in the last 3
-          months.
-        </li>
-        <li>
-          To be a real project: something with code, not a placeholder or an
-          empty demo.
-        </li>
-        <li>No spam, malware or harmful content.</li>
-      </ul>
+      <ListingRequirements />
       <p>
-        These requirements are checked when a project is listed, alongside the
-        star guide below.
+        The site owner decides case by case. A project that&apos;s missing
+        something from &quot;Good to have&quot; can still be listed.
       </p>
 
-      <h2>Smaller projects only</h2>
+      <h2>Small projects only</h2>
       <p>
-        This site is for smaller, lesser-known projects. Large, well-known
+        This site is for small, lesser-known projects. Large, well-known
         projects (for example programming languages, major frameworks, or
         projects run by big companies or foundations) aren&apos;t listed,
         because they already get plenty of attention.

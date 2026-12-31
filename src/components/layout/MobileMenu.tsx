@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { Menu, X } from "lucide-react";
-import { NavLinks } from "@/components/NavLinks";
+import { NavLinks } from "@/components/layout/NavLinks";
 
 interface MobileMenuProps {
   linkClassName: string;
@@ -35,12 +35,15 @@ export function MobileMenu({ linkClassName }: MobileMenuProps) {
   }
 
   return (
-    <div className="md:hidden noscript:hidden" onKeyDown={handleKeyDown}>
+    <div
+      className="shrink-0 md:hidden noscript:hidden"
+      onKeyDown={handleKeyDown}
+    >
       <button
         onClick={toggleMenu}
         ref={buttonRef}
         aria-controls="mobile-menu"
-        className="flex min-h-11 min-w-11 items-center justify-center"
+        className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center"
         aria-label="Menu"
         aria-expanded={isOpen}
       >

@@ -1,5 +1,5 @@
-import { ProjectCard } from "@/components/ProjectCard";
-import type { Project } from "@/lib/projects";
+import { ProjectCard } from "@/components/projects/ProjectCard";
+import type { Project } from "@/lib/projectHelpers";
 
 export function ProjectList({ projects }: { projects: readonly Project[] }) {
   return (

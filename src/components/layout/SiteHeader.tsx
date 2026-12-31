@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { NavLinks } from "@/components/NavLinks";
+import { NavLinks } from "@/components/layout/NavLinks";
 import { navLinks, siteName } from "@/lib/site";
-import { MobileMenu } from "@/components/MobileMenu";
+import { MobileMenu } from "@/components/layout/MobileMenu";
 import logo from "@/app/icon.svg";
 
 const focusClassName =
@@ -20,9 +20,9 @@ export function SiteHeader() {
       >
         Skip to main content
       </a>
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 max-md:noscript:flex-wrap max-md:noscript:gap-y-3">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-[12px] px-[24px] max-md:noscript:flex-wrap max-md:noscript:gap-y-3">
         <Link
-          className={`${focusClassName} flex items-center gap-2.5 text-lg font-bold`}
+          className={`${focusClassName} flex min-w-0 items-center gap-[10px] text-base font-bold md:text-lg`}
           href="/"
         >
           <Image
@@ -32,7 +32,7 @@ export function SiteHeader() {
             height={32}
             className="shrink-0"
           />
-          {siteName}
+          <span className="min-w-0 [overflow-wrap:anywhere]">{siteName}</span>
         </Link>
         <nav
           aria-label="Main"

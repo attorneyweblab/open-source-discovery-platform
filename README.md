@@ -10,6 +10,10 @@ An open source platform where maintainers list projects that need help, and deve
 
 Smaller open source projects often struggle to get noticed. The big, popular projects take most of the attention, even when a smaller one would welcome help far more. At the same time, people who want to start contributing often don't know where to begin. This platform brings the two together, so smaller projects find contributors and newcomers find somewhere friendly to start.
 
+## Features
+
+- **Latest good first issues** on the home page: the newest beginner issues from the listed projects that nobody is assigned to yet
+
 ## Planned features
 
 - **Home page** with a "New and needs help" feed that puts small projects first, instead of the most popular ones
@@ -56,7 +60,7 @@ Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Contributors
 
-Thank you to everyone who has contributed to this project. You can see them all on the [contributors page](https://github.com/hannahro15/open-source-discovery-platform/graphs/contributors).
+Thank you to everyone who has helped build this site, including people who reported bugs, shared ideas or reviewed pull requests. See [CONTRIBUTORS.md](CONTRIBUTORS.md) for the full list, or the [GitHub contributors graph](https://github.com/hannahro15/open-source-discovery-platform/graphs/contributors).
 
 ## License
 
