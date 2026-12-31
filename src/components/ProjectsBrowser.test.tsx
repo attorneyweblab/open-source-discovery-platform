@@ -2,10 +2,16 @@
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { ProjectsBrowser } from "@/components/ProjectsBrowser";
-import type { Project } from "@/lib/projects";
+import type { Project } from "@/lib/projectHelpers";
 
 let routerSearch = "";
 let deferRouteUpdate = false;
+
+const projectList = vi.hoisted(() => ({ loaded: false }));
+vi.mock("@/data/projects.json", (importOriginal) => {
+  projectList.loaded = true;
+  return importOriginal();
+});
 
 vi.mock("next/navigation", async () => {
   const { useSyncExternalStore } = await import("react");
@@ -60,6 +66,10 @@ const mockProjects: Project[] = [
 const mockLanguages = ["JavaScript", "C++"];
 const mockTopics = ["music", "parser", "data"];
 
+it("doesn't load projects.json, which would add it to the page's JavaScript", () => {
+  expect(projectList.loaded).toBe(false);
+});
+
 describe("ProjectsBrowser", () => {
   beforeEach(() => {
     window.history.replaceState(null, "", "/projects");
@@ -88,8 +98,12 @@ describe("ProjectsBrowser", () => {
       />,
     );
 
-    expect(screen.getByText("Music Player")).toBeInTheDocument();
-    expect(screen.getByText("Data Parser")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Music Player" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Data Parser" }),
+    ).toBeInTheDocument();
   });
 
   it("displays filter bar", () => {
@@ -159,8 +173,12 @@ describe("ProjectsBrowser", () => {
     const searchInput = screen.getByLabelText("Search projects");
     await user.type(searchInput, "music");
 
-    expect(screen.getByText("Music Player")).toBeInTheDocument();
-    expect(screen.queryByText("Data Parser")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Music Player" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Data Parser" }),
+    ).not.toBeInTheDocument();
   });
 
   it("shows no-results message when no projects match", async () => {
@@ -288,7 +306,9 @@ describe("ProjectsBrowser", () => {
 
     const input = screen.getByLabelText("Search projects");
     await user.type(input, "data");
-    expect(screen.getByText("Data Parser")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Data Parser" }),
+    ).toBeInTheDocument();
 
     act(() => {
       window.history.pushState(null, "", "/projects?topic=music");
@@ -297,8 +317,12 @@ describe("ProjectsBrowser", () => {
 
     expect(input).toHaveValue("");
     expect(screen.getByLabelText("Topic")).toHaveValue("music");
-    expect(screen.getByText("Music Player")).toBeInTheDocument();
-    expect(screen.queryByText("Data Parser")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Music Player" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Data Parser" }),
+    ).not.toBeInTheDocument();
   });
 
   it("restores the search and results on Back and Forward", async () => {
@@ -318,18 +342,24 @@ describe("ProjectsBrowser", () => {
       window.dispatchEvent(new Event("routeupdate"));
     });
     expect(input).toHaveValue("data");
-    expect(screen.getByText("Data Parser")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Data Parser" }),
+    ).toBeInTheDocument();
 
     act(() => window.history.back());
     await waitFor(() => {
       expect(input).toHaveValue("music");
-      expect(screen.getByText("Music Player")).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: "Music Player" }),
+      ).toBeInTheDocument();
     });
 
     act(() => window.history.forward());
     await waitFor(() => {
       expect(input).toHaveValue("data");
-      expect(screen.getByText("Data Parser")).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: "Data Parser" }),
+      ).toBeInTheDocument();
     });
   });
 
@@ -365,8 +395,12 @@ describe("ProjectsBrowser", () => {
     ) as HTMLSelectElement;
     await user.selectOptions(languageSelect, "JavaScript");
 
-    expect(screen.getByText("Music Player")).toBeInTheDocument();
-    expect(screen.queryByText("Data Parser")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Music Player" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Data Parser" }),
+    ).not.toBeInTheDocument();
   });
 
   it("filters by topic", async () => {
@@ -382,8 +416,12 @@ describe("ProjectsBrowser", () => {
     const topicSelect = screen.getByLabelText("Topic") as HTMLSelectElement;
     await user.selectOptions(topicSelect, "music");
 
-    expect(screen.getByText("Music Player")).toBeInTheDocument();
-    expect(screen.queryByText("Data Parser")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Music Player" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Data Parser" }),
+    ).not.toBeInTheDocument();
   });
 
   it("combines multiple filters with AND logic", async () => {
@@ -429,7 +467,9 @@ describe("ProjectsBrowser", () => {
     await user.type(searchInput, "music");
     await user.selectOptions(languageSelect, "JavaScript");
 
-    expect(screen.getByText("Music Player")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Music Player" }),
+    ).toBeInTheDocument();
 
     const clearButton = screen.getByRole("button", { name: "Clear filters" });
     await user.click(clearButton);
@@ -437,8 +477,12 @@ describe("ProjectsBrowser", () => {
     await waitFor(() => {
       expect(searchInput.value).toBe("");
       expect(languageSelect.value).toBe("");
-      expect(screen.getByText("Music Player")).toBeInTheDocument();
-      expect(screen.getByText("Data Parser")).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: "Music Player" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: "Data Parser" }),
+      ).toBeInTheDocument();
     });
   });
 

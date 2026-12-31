@@ -14,6 +14,7 @@ const links = [
     external: true,
   },
   { href: "/guidelines", label: "What can be listed", external: false },
+  { href: "/faq", label: "FAQ", external: false },
   { href: "/privacy", label: "Privacy policy", external: false },
 ];
 

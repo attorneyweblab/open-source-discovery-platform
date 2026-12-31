@@ -1,13 +1,47 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  feedAlternates,
+  sharedOpenGraph,
+  siteDescription,
+  siteName,
+  siteUrl,
+} from "@/lib/site";
+
+const title = "Open Source Discovery Platform: projects that need help";
+const description =
+  "Find small open source projects looking for contributors, with good first issues to start on. Browse by language, topic and the kind of help they need.";
+
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: "/", ...feedAlternates },
+  openGraph: {
+    ...sharedOpenGraph,
+    url: "/",
+    title,
+    description,
+  },
+};
 
 export default function Home() {
   return (
     <div className="page">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: siteName,
+          url: siteUrl,
+          description: siteDescription,
+        }}
+      />
       <div className="page-header">
         <h1>Find small open source projects that need contributors</h1>
-        <p className="mb-8">
-          Anyone can submit a project. The site owner reviews each one before
-          it&apos;s listed.
+        <p>
+          Anyone can submit a project. Each one is reviewed before it&apos;s
+          listed.
         </p>
       </div>
       <div className="mb-10 flex justify-center gap-4">
@@ -22,11 +56,16 @@ export default function Home() {
         <h2 className="text-center">How it works</h2>
         <ol className="mb-4 list-inside list-decimal space-y-2 text-left">
           <li>Submit your project with a short description.</li>
-          <li>The site owner reviews the submission.</li>
+          <li>Your submission is reviewed.</li>
           <li>Your project is listed on the projects page.</li>
         </ol>
+        <p className="mb-4 text-center text-sm">
+          <Link href="/new-to-open-source" className="link">
+            New to open source?
+          </Link>
+        </p>
       </div>
-      <section className="mx-auto max-w-2xl text-left">
+      <section id="why-this-exists" className="mx-auto max-w-2xl text-left">
         <h2>Why this exists</h2>
         <p className="mb-4">
           Small open source projects often struggle to get noticed, because the
@@ -43,6 +82,13 @@ export default function Home() {
           <Link href="/feed.xml" className="underline">
             Follow new projects with RSS
           </Link>
+        </p>
+        <p className="mt-4">
+          Got a question?{" "}
+          <Link href="/faq" className="link">
+            Read the FAQ
+          </Link>
+          .
         </p>
       </section>
     </div>

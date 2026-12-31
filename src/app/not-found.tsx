@@ -12,12 +12,12 @@ export default function NotFound() {
         <h1>Page not found</h1>
         <p>The page you were looking for doesn&apos;t exist or has moved.</p>
       </div>
-      <div className="mt-6 flex justify-center gap-4">
-        <Link href="/" className="btn">
-          Go to the home page
-        </Link>
-        <Link href="/projects" className="btn">
+      <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+        <Link href="/projects" className="btn whitespace-nowrap">
           Browse projects
+        </Link>
+        <Link href="/" className="btn-outline whitespace-nowrap">
+          Go to the home page
         </Link>
       </div>
     </div>

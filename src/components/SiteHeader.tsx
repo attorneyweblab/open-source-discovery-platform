@@ -22,7 +22,7 @@ export function SiteHeader() {
       </a>
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-[12px] px-[16px] max-md:noscript:flex-wrap max-md:noscript:gap-y-3">
         <Link
-          className={`${focusClassName} flex items-center gap-2.5 text-lg font-bold`}
+          className={`${focusClassName} flex min-w-0 items-center gap-2.5 text-lg font-bold`}
           href="/"
         >
           <Image
@@ -32,7 +32,7 @@ export function SiteHeader() {
             height={32}
             className="shrink-0"
           />
-          {siteName}
+          <span className="min-w-0 [overflow-wrap:anywhere]">{siteName}</span>
         </Link>
         <nav
           aria-label="Main"

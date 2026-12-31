@@ -3,7 +3,13 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { feedAlternates, siteDescription, siteName, siteUrl } from "@/lib/site";
+import {
+  feedAlternates,
+  sharedOpenGraph,
+  siteDescription,
+  siteName,
+  siteUrl,
+} from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,6 +24,8 @@ export const metadata: Metadata = {
   },
   alternates: feedAlternates,
   description: siteDescription,
+  openGraph: sharedOpenGraph,
+  twitter: { card: "summary_large_image" },
 };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

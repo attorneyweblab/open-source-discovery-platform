@@ -42,14 +42,30 @@ body {
   color: white;
 }
 
+.btn-outline {
+  border: 1px solid var(--foreground);
+  background-color: white;
+  color: var(--foreground);
+  display: inline-block;
+  border-radius: 4px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background-color: #f1f5f9;
+}
+
 @layer base {
   h1 {
     @apply mb-4 text-3xl font-bold;
+    overflow-wrap: anywhere;
     text-wrap: balance;
   }
 
   h2 {
     @apply mt-8 mb-3 text-xl font-bold;
+    overflow-wrap: anywhere;
     text-wrap: balance;
   }
 }
@@ -60,7 +76,7 @@ body {
   }
 
   .page-header {
-    @apply text-center;
+    @apply mb-8 text-center;
   }
 
   .link {

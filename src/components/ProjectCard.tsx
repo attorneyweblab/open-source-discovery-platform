@@ -1,19 +1,20 @@
+import { ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { RelativeDate } from "@/components/RelativeDate";
 import { ProjectTags } from "@/components/ProjectTags";
 import {
-  formatDate,
   getIssuesUrl,
   getProjectPath,
   getRepoDetails,
   type Project,
-} from "@/lib/projects";
+} from "@/lib/projectHelpers";
 
 interface ProjectCardProps {
   project: Project;
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const { owner, displayLabel } = getRepoDetails(project.repoUrl);
+  const { owner } = getRepoDetails(project.repoUrl);
 
   const goodFirstIssuesUrl = getIssuesUrl(project);
 
@@ -31,30 +32,45 @@ export function ProjectCard({ project }: ProjectCardProps) {
         {project.description}
       </p>
       <ProjectTags project={project} />
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-5 text-xs text-black/65">
+      <div className="mt-auto space-y-3 pt-5 text-xs text-black/65">
         <div className="flex flex-wrap items-center gap-3">
           <a
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="link text-sm font-medium break-all"
+            className="link inline-flex items-center gap-1 text-sm font-medium"
           >
-            {displayLabel}
-            <span className="sr-only"> (opens in a new tab)</span>
+            <span>
+              View <span className="sr-only">{project.name}</span> on GitHub{" "}
+              <span className="sr-only">(opens in a new tab)</span>
+            </span>
+            <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
           </a>
           <a
             href={goodFirstIssuesUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="link text-sm font-medium"
+            className="link inline-flex items-center gap-1 text-sm font-medium"
           >
-            Good first issues
-            <span className="sr-only"> (opens in a new tab)</span>
+            Good first issues{" "}
+            <span className="sr-only">
+              for {project.name} (opens in a new tab)
+            </span>
+            <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
           </a>
         </div>
-        <time dateTime={project.addedOn}>
-          Added {formatDate(project.addedOn)}
-        </time>
+        <div className="flex flex-wrap gap-x-4 gap-y-1">
+          {project.licence ? (
+            <span>
+              <span className="sr-only">Licence: </span>
+              {project.licence}
+            </span>
+          ) : null}
+          {project.lastUpdated ? (
+            <RelativeDate date={project.lastUpdated} prefix="Updated " />
+          ) : null}
+          <RelativeDate date={project.addedOn} />
+        </div>
       </div>
     </article>
   );

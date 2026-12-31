@@ -5,6 +5,7 @@ import {
   maxProjectDescriptionLength,
   maxProjectNameLength,
   maxTopicLength,
+  repoUrlPattern,
 } from "@/lib/listingRules";
 
 // projects.json is edited by hand, so check every entry here: a bad entry
@@ -26,8 +27,6 @@ const requiredFields = [
 const optionalFields = ["language", "frameworks", "issueLabels"] as const;
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const repoUrlPattern =
-  /^https:\/\/github\.com\/[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\/[A-Za-z0-9._-]+$/;
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
 type Entry = Record<string, unknown>;

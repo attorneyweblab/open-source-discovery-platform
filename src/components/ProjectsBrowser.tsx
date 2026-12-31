@@ -4,8 +4,8 @@ import { useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { ProjectFilters } from "@/components/ProjectFilters";
 import { ProjectList } from "@/components/ProjectList";
-import { filterProjects, normalizeProjectFilters } from "@/lib/projects";
-import type { Project, ProjectFilterValues } from "@/lib/projects";
+import { filterProjects, normalizeProjectFilters } from "@/lib/projectHelpers";
+import type { Project, ProjectFilterValues } from "@/lib/projectHelpers";
 
 const FILTER_KEYS = ["language", "topic", "help", "q"] as const;
 
@@ -43,17 +43,25 @@ export function ProjectsBrowser({
   }
   const searchText = search.text;
 
-  const selected = normalizeProjectFilters({
-    ...Object.fromEntries(searchParams.entries()),
-    q: searchText,
-  });
+  const selected = normalizeProjectFilters(
+    {
+      ...Object.fromEntries(searchParams.entries()),
+      q: searchText,
+    },
+    languages,
+    topics,
+  );
   const filtered = filterProjects(projects, selected);
   const inputSelected = { ...selected, q: searchText };
 
   function update(patch: Partial<ProjectFilterValues>) {
     const current = new URLSearchParams(window.location.search);
     const nextValues: ProjectFilterValues = {
-      ...normalizeProjectFilters(Object.fromEntries(current.entries())),
+      ...normalizeProjectFilters(
+        Object.fromEntries(current.entries()),
+        languages,
+        topics,
+      ),
       ...patch,
     };
     const rawQ = patch.q ?? searchText;

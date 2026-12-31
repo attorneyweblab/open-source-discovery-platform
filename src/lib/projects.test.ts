@@ -5,6 +5,8 @@ import {
   getProjectBySlug,
   getProjectPath,
   getProjects,
+  getProjectSearchDescription,
+  getProjectStructuredData,
   getProjectLanguages,
   getProjectTopics,
   getRepoDetails,
@@ -23,6 +25,7 @@ const fixtures: Project[] = [
     helpTypes: ["code", "docs"],
     topics: ["cli", "tooling"],
     language: "TypeScript",
+    frameworks: ["React", "Next.js"],
   },
   {
     id: 2,
@@ -97,6 +100,70 @@ describe("getProjectPath", () => {
   });
 });
 
+describe("getProjectSearchDescription", () => {
+  it("leads with the help needed, then the description unchanged", () => {
+    expect(
+      getProjectSearchDescription({
+        description: "A musical match-3 game.",
+        helpTypes: ["code", "design", "testing"],
+      }),
+    ).toBe("Help needed: code, design and testing. A musical match-3 game.");
+  });
+
+  it("joins one, two and four kinds of help", () => {
+    const description = "A tool.";
+    expect(
+      getProjectSearchDescription({ description, helpTypes: ["code"] }),
+    ).toBe("Help needed: code. A tool.");
+    expect(
+      getProjectSearchDescription({
+        description,
+        helpTypes: ["code", "design"],
+      }),
+    ).toBe("Help needed: code and design. A tool.");
+    expect(
+      getProjectSearchDescription({
+        description,
+        helpTypes: ["code", "docs", "design", "testing"],
+      }),
+    ).toBe("Help needed: code, docs, design and testing. A tool.");
+  });
+
+  it("leaves the description alone when no help is listed", () => {
+    expect(
+      getProjectSearchDescription({ description: "A tool.", helpTypes: [] }),
+    ).toBe("A tool.");
+  });
+});
+
+describe("getProjectStructuredData", () => {
+  it("includes the project's page, topics and language", () => {
+    expect(getProjectStructuredData(fixtures[0])).toEqual({
+      "@type": "SoftwareSourceCode",
+      name: "Alpha Tool",
+      description: "A fast CLI tool",
+      codeRepository: "https://github.com/octocat/alpha-tool",
+      url: "https://open-source-discovery-platform.vercel.app/projects/alpha-tool",
+      keywords: ["cli", "tooling"],
+      programmingLanguage: "TypeScript",
+    });
+  });
+
+  it("leaves out programmingLanguage when the listing has no language", () => {
+    const data = getProjectStructuredData(fixtures[2]);
+
+    expect(data).toEqual({
+      "@type": "SoftwareSourceCode",
+      name: "Gamma Lib",
+      description: "Library for parsing",
+      codeRepository: "https://github.com/octocat/gamma-lib",
+      url: "https://open-source-discovery-platform.vercel.app/projects/gamma-lib",
+      keywords: ["parser"],
+    });
+    expect(data).not.toHaveProperty("programmingLanguage");
+  });
+});
+
 describe("formatDate", () => {
   it("formats a date as day, full month and year", () => {
     expect(formatDate("2026-12-01")).toBe("1 December 2026");
@@ -104,27 +171,22 @@ describe("formatDate", () => {
 });
 
 describe("getRepoDetails", () => {
-  it("gets the owner and label from a GitHub link", () => {
+  it("gets the owner from a GitHub link", () => {
     expect(getRepoDetails("https://github.com/octocat/hello-world")).toEqual({
       owner: "octocat",
-      displayLabel: "github.com/octocat/hello-world",
     });
   });
 
-  it("leaves .git out of the label", () => {
+  it("gets the owner when the link ends in .git", () => {
     expect(
       getRepoDetails("https://github.com/octocat/hello-world.git"),
     ).toEqual({
       owner: "octocat",
-      displayLabel: "github.com/octocat/hello-world",
     });
   });
 
-  it("returns the text as it is, with no owner, when the link isn't a valid URL", () => {
-    expect(getRepoDetails("not a link")).toEqual({
-      owner: "",
-      displayLabel: "not a link",
-    });
+  it("returns no owner when the link isn't a valid URL", () => {
+    expect(getRepoDetails("not a link")).toEqual({ owner: "" });
   });
 });
 
@@ -151,7 +213,11 @@ describe("normalizeProjectFilters", () => {
   });
 
   it("keeps a valid help type", () => {
-    const normalized = normalizeProjectFilters({ help: "docs" });
+    const normalized = normalizeProjectFilters(
+      { help: "docs" },
+      languages,
+      topics,
+    );
     expect(normalized.help).toBe("docs");
   });
 
@@ -216,8 +282,83 @@ describe("filterProjects", () => {
     ).toEqual(["beta-docs"]);
   });
 
+  const helpSearchFixtures: Project[] = [
+    ...fixtures,
+    {
+      id: 4,
+      name: "Music App",
+      slug: "music-app",
+      repoUrl: "https://github.com/octocat/music-app",
+      description: "A tool for composing songs",
+      addedOn: "2026-04-01",
+      helpTypes: ["design"],
+      topics: ["music"],
+    },
+  ];
+
+  it.each([
+    { q: "design", expected: ["music-app"] },
+    { q: "ACCESSIBILITY", expected: ["music-app"] },
+    { q: "testing", expected: ["gamma-lib"] },
+    { q: "review", expected: ["gamma-lib"] },
+    { q: "writing", expected: ["alpha-tool", "beta-docs"] },
+  ])("searches by the displayed help label $q", ({ q, expected }) => {
+    expect(
+      filterProjects(helpSearchFixtures, { q }).map((p) => p.slug),
+    ).toEqual(expected);
+  });
+
+  it("combines help labels with other search words", () => {
+    expect(
+      filterProjects(helpSearchFixtures, { q: "music design" }).map(
+        (p) => p.slug,
+      ),
+    ).toEqual(["music-app"]);
+    expect(filterProjects(helpSearchFixtures, { q: "music testing" })).toEqual(
+      [],
+    );
+  });
+
   it("ignores an empty q", () => {
     expect(filterProjects(fixtures, { q: "" })).toEqual(fixtures);
+  });
+
+  it("matches search words in any order", () => {
+    expect(
+      filterProjects(fixtures, { q: "alpha tool" }).map((p) => p.slug),
+    ).toEqual(["alpha-tool"]);
+    expect(
+      filterProjects(fixtures, { q: "tool alpha" }).map((p) => p.slug),
+    ).toEqual(["alpha-tool"]);
+  });
+
+  it("ignores extra spaces in q", () => {
+    expect(
+      filterProjects(fixtures, { q: "  alpha    tool  " }).map((p) => p.slug),
+    ).toEqual(["alpha-tool"]);
+    expect(filterProjects(fixtures, { q: "   " })).toEqual(fixtures);
+  });
+
+  it("matches frameworks case-insensitively in search", () => {
+    expect(filterProjects(fixtures, { q: "REACT" }).map((p) => p.slug)).toEqual(
+      ["alpha-tool"],
+    );
+    expect(
+      filterProjects(fixtures, { q: "next.js cli" }).map((p) => p.slug),
+    ).toEqual(["alpha-tool"]);
+  });
+
+  it("searches by the GitHub owner's name", () => {
+    expect(
+      filterProjects(fixtures, { q: "octocat alpha" }).map((p) => p.slug),
+    ).toEqual(["alpha-tool"]);
+    expect(
+      filterProjects(fixtures, { q: "alpha octocat" }).map((p) => p.slug),
+    ).toEqual(["alpha-tool"]);
+  });
+
+  it("returns nothing when a search word does not match", () => {
+    expect(filterProjects(fixtures, { q: "alpha missingword" })).toEqual([]);
   });
 
   it("combines filters with AND", () => {
