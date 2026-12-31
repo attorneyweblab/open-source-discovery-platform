@@ -2,7 +2,7 @@
 
 An open source platform where maintainers list projects that need help, and developers find projects and beginner-friendly issues to contribute to.
 
-![Screenshot of the home page, showing the heading "Find small open source projects that need contributors", buttons to browse or submit a project, and a short explanation of how the site works](docs/screenshot.png)
+![Screenshot of the redesigned home page of Open Source Discovery Platform](docs/screenshot.png)
 
 **Live site:** https://open-source-discovery-platform.vercel.app
 
