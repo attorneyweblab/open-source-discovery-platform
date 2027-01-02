@@ -22,27 +22,27 @@ const steps = [
   {
     title: "Pick a project",
     detail:
-      "Choose a project that interests you and read its README, contributing guide and Code of Conduct before making any changes.",
+      "Choose one you find interesting, then read its README, contributing guide and Code of Conduct, if it has one.",
   },
   {
-    title: "Find an issue and ask to work on it",
+    title: "Find a good first issue",
     detail:
-      "Look for an open issue labelled good first issue or help wanted, and leave a comment asking to be assigned.",
+      "Choose a small one you understand, and comment to ask to be assigned.",
   },
   {
     title: "Wait to be assigned",
     detail:
-      "Hold off on writing code until the maintainer assigns the issue to you, so two people don't duplicate the same work.",
+      "Don't start until the maintainer replies, so two people don't do the same work.",
   },
   {
-    title: "Fork, branch and open a pull request",
+    title: "Make your change",
     detail:
-      "Fork the repository, create a new branch for your change, and open a pull request that links the issue when you're ready.",
+      "Fork the project, create a branch, and open a pull request that links to the issue.",
   },
   {
     title: "Be patient and kind",
     detail:
-      "Maintainers are often volunteers reviewing in their spare time. Expect questions or suggestions—they're a normal part of the process.",
+      "Maintainers are often volunteers, so a reply can take a few days. Questions and suggestions are a normal part of a review.",
   },
 ];
 
@@ -97,8 +97,7 @@ export default function NewToOpenSourcePage() {
       <div className="page-header">
         <h1>New to open source?</h1>
         <p className="mb-8">
-          Follow these five steps to go from browsing projects to opening your
-          first pull request.
+          Five steps from finding a project to opening your first pull request.
         </p>
       </div>
 
@@ -178,7 +177,7 @@ export default function NewToOpenSourcePage() {
             Ready to find a project?
           </p>
           <Link className="btn" href={route("projects")}>
-            Browse listed projects
+            Browse projects
           </Link>
         </div>
       </div>
