@@ -16,7 +16,8 @@
     "slug": "classical-music-themed-escape-room",
     "repoUrl": "https://github.com/hannahro15/classical-music-themed-escape-room",
     "language": "JavaScript",
-    "description": "A free online escape room for classical music fans. Solve music theory puzzles in the escape rooms inspired by classical music.",
+    "frameworks": ["React"],
+    "description": "A free online escape room for classical music fans. Solve music theory puzzles in rooms inspired by classical music.",
     "addedOn": "2026-12-12",
     "helpTypes": ["code", "design"],
     "topics": ["game", "music", "education"]

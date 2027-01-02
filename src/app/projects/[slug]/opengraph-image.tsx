@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
+import { helpTypeLabels } from "@/lib/listingRules";
 import { getProjectBySlug, getProjects } from "@/lib/projects";
 import { siteName } from "@/lib/site";
 import {
@@ -9,7 +10,8 @@ import {
 } from "@/lib/og";
 import { ogFonts, ogLogoSrc } from "@/lib/og-assets";
 
-export const alt = `A project listed on ${siteName}`;
+// No `alt` export here: the page's generateMetadata sets openGraph.images
+// with alt text naming the project, which overrides this file's metadata.
 export const size = ogImageSize;
 export const contentType = ogImageContentType;
 
@@ -34,6 +36,7 @@ export default async function OpenGraphImage({
       logoSrc={ogLogoSrc}
       title={project.name}
       description={project.description}
+      tags={project.helpTypes.map((h) => helpTypeLabels[h])}
     />,
     { ...size, fonts: ogFonts },
   );

@@ -1,50 +1,29 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import { HomePage } from "@/components/home/HomePage";
+import { getLatestIssues } from "@/lib/github";
+import { getProjects } from "@/lib/projects";
+import { feedAlternates, sharedOpenGraph } from "@/lib/site";
+import { route } from "@/routes.generated";
 
-export default function Home() {
-  return (
-    <div className="page">
-      <div className="page-header">
-        <h1>Find small open source projects that need contributors</h1>
-        <p className="mb-8">
-          Anyone can submit a project. The site owner reviews each one before
-          it&apos;s listed.
-        </p>
-      </div>
-      <div className="mb-10 flex justify-center gap-4">
-        <Link href="/projects" className="btn">
-          Browse projects
-        </Link>
-        <Link href="/submit-project" className="btn">
-          Submit a project
-        </Link>
-      </div>
-      <div className="mx-auto max-w-sm">
-        <h2 className="text-center">How it works</h2>
-        <ol className="mb-4 list-inside list-decimal space-y-2 text-left">
-          <li>Submit your project with a short description.</li>
-          <li>The site owner reviews the submission.</li>
-          <li>Your project is listed on the projects page.</li>
-        </ol>
-      </div>
-      <section className="mx-auto max-w-2xl text-left">
-        <h2>Why this exists</h2>
-        <p className="mb-4">
-          Small open source projects often struggle to get noticed, because the
-          big, popular ones take most of the attention. At the same time, people
-          who want to start contributing often don&apos;t know where to begin.
-          This site brings the two together, so small projects find contributors
-          and newcomers find somewhere friendly to start.
-        </p>
-        <p className="mb-4">Have a small project that needs help?</p>
-        <Link href="/submit-project" className="btn">
-          Submit a project
-        </Link>
-        <p className="mt-4">
-          <Link href="/feed.xml" className="underline">
-            Follow new projects with RSS
-          </Link>
-        </p>
-      </section>
-    </div>
-  );
+const title = "Open Source Discovery Platform: projects that need help";
+const description =
+  "Find small open source projects looking for contributors, with good first issues to start on. Browse by language, topic and the kind of help they need.";
+
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: route("home"), ...feedAlternates },
+  openGraph: {
+    ...sharedOpenGraph,
+    url: route("home"),
+    title,
+    description,
+  },
+};
+
+export default async function Home() {
+  const projects = getProjects();
+  const latestIssues = await getLatestIssues(projects);
+
+  return <HomePage issues={latestIssues} projects={projects} />;
 }

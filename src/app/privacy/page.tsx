@@ -1,10 +1,25 @@
 import type { Metadata } from "next";
-import { listingIssueUrl, repoUrl } from "@/lib/site";
+import {
+  feedAlternates,
+  listingIssueUrl,
+  maintainerUrl,
+  repoUrl,
+  sharedOpenGraph,
+} from "@/lib/site";
+
+const description =
+  "What this site collects when you visit or submit a project, why it's used, who handles it, how long it's kept and how to have it removed.";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
-  description:
-    "What this site collects, why, where it is kept and how to have it removed.",
+  description,
+  alternates: { canonical: "/privacy", ...feedAlternates },
+  openGraph: {
+    ...sharedOpenGraph,
+    url: "/privacy",
+    title: "Privacy policy",
+    description,
+  },
 };
 
 export default function Privacy() {
@@ -13,20 +28,20 @@ export default function Privacy() {
       <div className="page-header">
         <h1>Privacy policy</h1>
         <p>
-          Last updated: <time dateTime="2026-12-21">21 December 2026</time>
+          Last updated: <time dateTime="2027-01-02">2 January 2027</time>
         </p>
       </div>
 
       <p>
         You can browse this site without an account. It collects very little:
-        what you send through the Submit Project form or when you get in touch,
-        and basic technical data needed to run the site.
+        what you send through the Submit a project form or when you get in
+        touch, and basic technical data needed to run the site.
       </p>
 
       <h2>Who runs this site</h2>
       <p>
         This site is run from the UK by{" "}
-        <a className="link" href="https://github.com/hannahro15">
+        <a className="link" href={maintainerUrl}>
           hannahro15
         </a>
         , who decides how the information described here is used. For a privacy
@@ -73,7 +88,7 @@ export default function Privacy() {
       <ul>
         <li>
           <strong>Submissions</strong> are used to review projects and list the
-          ones that meet the guidelines.
+          ones that meet the listing rules.
         </li>
         <li>
           <strong>Technical data</strong> is used to deliver the site, keep it
@@ -88,12 +103,20 @@ export default function Privacy() {
 
       <h2>What is public</h2>
       <p>
-        If a project is approved, its name, repository link (including the
-        GitHub username or organisation in it), description, topics, kinds of
-        help needed and the date it was added are visible to everyone on this
-        site. They are also in the site&apos;s public GitHub repository, where
-        earlier versions stay in the history after a listing is changed or
-        removed.
+        If a project is listed, its name, repository link (including the GitHub
+        username or organisation in it), description, language, frameworks,
+        topics, kinds of help needed and the date it was added are visible to
+        everyone on this site. They are also in the site&apos;s public GitHub
+        repository, where earlier versions stay in the history after a listing
+        is changed or removed. The site also shows each project&apos;s licence,
+        the date it was last updated and how many of its open issues invite
+        contributors, which it reads from GitHub. The site also displays the
+        newest good first issues for each project. This information is read
+        from GitHub and includes each issue&apos;s title, number, date, labels
+        and comment count, as well as the GitHub username of the person who
+        opened it. The site also reads from GitHub where each project&apos;s
+        contributing guide and Code of Conduct are located, so it can link to
+        these documents from the project&apos;s page.
       </p>
 
       <h2>Who else handles the data</h2>

@@ -31,6 +31,7 @@ By taking part you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 3. Make your change. Keep pull requests small and focused on one issue.
 4. Add or update tests where it makes sense, and run `npm test` before you open a pull request.
 5. Open a pull request and link the issue (`Closes #123`).
+6. Everyone whose pull request is merged is added to [CONTRIBUTORS.md](CONTRIBUTORS.md) by the maintainer, in batches, so please don't add your own name. If your pull request was merged more than two weeks ago and you're still not on the list, comment on your pull request and I'll add you.
 
 ### Keeping your branch up to date
 
@@ -51,9 +52,36 @@ While your pull request is open, keep your branch in sync with `main`. If GitHub
 
    When GitHub shows it, the **Update branch** button on your pull request does the same thing.
 
+If you get stuck, comment on the issue. Asking questions is welcome.
+
+If you can no longer work on an issue, comment to say so, and it will be unassigned so someone else can pick it up.
+
+## Where things live
+
+- `src/app/`: routes, pages and layouts.
+- `src/components/`: shared UI components, with site-specific components grouped below.
+  - `home/`: sections of the home page.
+  - `layout/`: site header, footer and navigation.
+  - `projects/`: project browsing, filtering, cards and details.
+  - `shared/`: components used across the site, such as `Button`.
+  - `submit/`: project submission form and listing requirements.
+  - `ui/`: the basic buttons and form fields built on Base UI.
+  - Keep reusable components such as `JsonLd` and `RelativeDate` in `src/components/` itself.
+- `src/hooks/`: shared React hooks.
+- `src/providers/`: wrappers around the whole site.
+- `src/lib/`: shared utilities and application logic.
+- `src/data/`: project data and other static data.
+
+Keep component tests next to their components. Put new components in the folder for the part of the site they belong to.
+
+## Code conventions
+
+- Use `Button` from `src/components/shared/Button.tsx` instead of creating a new button style.
+- Use `route()` from `src/routes.generated.ts` for links between pages. `npm run dev` and `npm run build` update that file; don't edit it by hand.
+
 ### Page titles
 
-New pages should export a `metadata` object with a descriptive `title`.
+New pages should export a `metadata` object with a descriptive `title`, their own `description` and a canonical URL (`alternates.canonical`).
 The root layout automatically adds the site name to page titles.
 Wrap each page's `h1` and its intro line in `.page-header`.
 
@@ -72,10 +100,6 @@ import { ExternalLink } from "lucide-react";
 - Decorative icons, next to text that already says the same thing, get `aria-hidden="true"`.
 - Buttons and links that show only an icon need an accessible name, for example `aria-label="Menu"`.
 - Don't add other icon packages or paste in SVGs.
-
-If you get stuck, comment on the issue. Asking questions is welcome.
-
-If you can no longer work on an issue, comment to say so, and it will be unassigned so someone else can pick it up.
 
 ## Local setup
 
@@ -107,6 +131,10 @@ If you can no longer work on an issue, comment to say so, and it will be unassig
 
 4. Open http://localhost:3000 in your browser. Changes you make in `src/` show up straight away.
 
+### GitHub details
+
+The site reads each project's licence, last update, open issues and contributing guide from GitHub. That works without any setup, but GitHub allows only 60 requests an hour without a token. If the details go missing, copy `.env.example` to `.env.local` and add a token.
+
 ### Before you open a pull request
 
 Check that these pass:
@@ -115,6 +143,7 @@ Check that these pass:
 npm run lint
 npm run typecheck
 npm run build
+npm test
 ```
 
 ### Common problems
@@ -139,5 +168,5 @@ chore: update dependencies
 
 ## Code review
 
-- A maintainer will review your pull request. Expect questions and suggestions; they're part of the process, not a judgement.
+- Your pull request will be reviewed. Expect questions and suggestions; they're part of the process, not a judgement.
 - Pull requests are merged with squash merge.
