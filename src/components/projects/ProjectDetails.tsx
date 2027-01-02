@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { NewTabLink } from "@/components/NewTabLink";
 import { ProjectLinks } from "@/components/ProjectLinks";
 import { BeforeYouStart } from "@/components/projects/BeforeYouStart";
 import { ProjectTags } from "@/components/projects/ProjectTags";
@@ -141,11 +140,6 @@ export async function ProjectDetails({
               </div>
             ))}
           </dl>
-          <p className="mt-2 border-t border-border pt-4 text-sm">
-            <NewTabLink href={project.repoUrl} className="link">
-              Open repository
-            </NewTabLink>
-          </p>
         </aside>
         <BeforeYouStart project={project} guides={guides} />
       </div>
