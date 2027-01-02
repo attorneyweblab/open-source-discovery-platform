@@ -28,7 +28,7 @@ export default function Privacy() {
       <div className="page-header">
         <h1>Privacy policy</h1>
         <p>
-          Last updated: <time dateTime="2026-12-31">31 December 2026</time>
+          Last updated: <time dateTime="2027-01-02">2 January 2027</time>
         </p>
       </div>
 
@@ -110,7 +110,13 @@ export default function Privacy() {
         repository, where earlier versions stay in the history after a listing
         is changed or removed. The site also shows each project&apos;s licence,
         the date it was last updated and how many of its open issues invite
-        contributors, which it reads from GitHub.
+        contributors, which it reads from GitHub. The site also displays the
+        newest good first issues for each project. This information is read
+        from GitHub and includes each issue&apos;s title, number, date, labels
+        and comment count, as well as the GitHub username of the person who
+        opened it. The site also reads from GitHub where each project&apos;s
+        contributing guide and Code of Conduct are located, so it can link to
+        these documents from the project&apos;s page.
       </p>
 
       <h2>Who else handles the data</h2>
