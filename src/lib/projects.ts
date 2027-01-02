@@ -1,4 +1,6 @@
-﻿import projectsData from "@/data/projects.json";
+﻿import "server-only";
+
+import projectsData from "@/data/projects.json";
 import type { Project } from "@/lib/projectHelpers";
 
 export * from "@/lib/projectHelpers";
