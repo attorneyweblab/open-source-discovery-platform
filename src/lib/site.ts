@@ -56,5 +56,7 @@ export const feedAlternates = {
 export const navLinks = [
   { href: route("home"), label: "Home" },
   { href: route("projects"), label: "Projects" },
+  { href: route("projects.submit"), label: "Submit a project" },
+  { href: route("guidelines"), label: "What can be listed" },
   { href: route("faq"), label: "FAQ" },
 ] as const;
