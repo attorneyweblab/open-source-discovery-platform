@@ -13,7 +13,7 @@ import {
   getProjectTopics,
   type Project,
 } from "@/lib/projects";
-import { feedAlternates, sharedOpenGraph } from "@/lib/site";
+import { feedAlternates, listingIssueUrl, sharedOpenGraph } from "@/lib/site";
 import { route } from "@/routes.generated";
 
 const title = "Browse small open source projects that need contributors";
