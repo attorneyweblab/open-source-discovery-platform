@@ -20,7 +20,7 @@ export function SiteHeader() {
       >
         Skip to main content
       </a>
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-[12px] px-[24px] max-lg:noscript:flex-wrap max-md:noscript:gap-y-3">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-[12px] px-[24px] max-lg:noscript:flex-wrap max-lg:noscript:gap-y-3">
         <Link
           className={`${focusClassName} flex min-w-0 items-center gap-[10px] text-base font-bold lg:text-lg`}
           href="/"
