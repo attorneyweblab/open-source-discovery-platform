@@ -9,6 +9,7 @@ import {
   repoUrl,
   sharedOpenGraph,
 } from "@/lib/site";
+import { route } from "@/routes.generated";
 
 const description =
   "Short answers to common questions about Open Source Discovery Platform, listing a project, contributing and getting in touch.";
@@ -42,7 +43,7 @@ export default function FaqPage() {
             A directory that connects small open source projects with people
             looking to contribute. Read more in{" "}
             <Link className="link" href="/#why-this-exists">
-              Why this exists
+              Why this site exists
             </Link>{" "}
             on the home page.
           </p>
@@ -89,7 +90,7 @@ export default function FaqPage() {
           <h2 className="mt-0">How do I list my project?</h2>
           <p>
             Send in your repository details using the{" "}
-            <Link className="link" href="/submit-project">
+            <Link className="link" href={route("projects.submit")}>
               Submit a project
             </Link>{" "}
             page.
@@ -131,7 +132,7 @@ export default function FaqPage() {
           </h2>
           <p>
             Read{" "}
-            <Link className="link" href="/new-to-open-source">
+            <Link className="link" href={route("first-pr")}>
               New to open source?
             </Link>
             , then browse the{" "}
