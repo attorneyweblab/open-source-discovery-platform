@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks } from "@/lib/site";
+import { route } from "@/routes.generated";
 
 interface NavLinksProps {
   linkClassName: string;
@@ -19,9 +20,11 @@ export function NavLinks({ linkClassName }: NavLinksProps) {
       aria-current={
         pathname === href
           ? "page"
-          : href !== "/" && pathname.startsWith(href + "/")
-            ? "true"
-            : undefined
+          : href !== "/" &&
+                pathname.startsWith(href + "/") &&
+                !(href === route("projects") && pathname.startsWith(route("projects.submit")))
+              ? "true"
+              : undefined
       }
     >
       {label}
