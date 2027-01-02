@@ -1,15 +1,15 @@
-import { JsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { JsonLd } from "@/components/JsonLd";
 import { ProjectFilters } from "@/components/projects/ProjectFilters";
 import { ProjectList } from "@/components/projects/ProjectList";
 import { ProjectsBrowser } from "@/components/projects/ProjectsBrowser";
 import { withGitHubDetails } from "@/lib/github";
 import {
   getProjectLanguages,
-  getProjects,
   getProjectStructuredData,
+  getProjects,
   getProjectTopics,
   type Project,
 } from "@/lib/projects";
@@ -18,6 +18,8 @@ import {
   listingIssueUrl,
   sharedOpenGraph,
 } from "@/lib/site";
+import { feedAlternates, sharedOpenGraph } from "@/lib/site";
+import { route } from "@/routes.generated";
 
 const title = "Browse small open source projects that need contributors";
 const description =
@@ -26,10 +28,10 @@ const description =
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: "/projects", ...feedAlternates },
+  alternates: { canonical: route("projects"), ...feedAlternates },
   openGraph: {
     ...sharedOpenGraph,
-    url: "/projects",
+    url: route("projects"),
     title,
     description,
   },
@@ -42,16 +44,14 @@ export const metadata: Metadata = {
 function ProjectsFallback({
   projects,
   languages,
-  topics,
 }: {
   projects: readonly Project[];
   languages: readonly string[];
-  topics: readonly string[];
 }) {
   return (
     <>
-      <ProjectFilters disabled languages={languages} topics={topics} />
-      <p className="mt-4 text-sm text-slate-700">
+      <ProjectFilters disabled languages={languages} />
+      <p className="mt-4 text-sm text-muted">
         {projects.length} {projects.length === 1 ? "project" : "projects"} found
       </p>
       <div className="mt-8">
@@ -84,16 +84,20 @@ export default async function Projects() {
         <p className="mx-auto max-w-2xl text-black/75">
           Pick a project that suits you and start with a good first issue.{" "}
           <Link href="/new-to-open-source" className="link font-medium">
+        <p>
+          Browse open source projects and filter by language, topic, and kind of
+          help.{" "}
+          <Link href={route("first-pr")} className="link font-medium">
             New to open source?
           </Link>
         </p>
       </div>
       {projects.length === 0 ? (
-        <div className="mx-auto mt-8 max-w-lg rounded-lg border border-black/10 bg-white p-8 text-center">
+        <div className="mx-auto mt-8 max-w-lg rounded-xl border border-border bg-card p-8 text-center">
           <p className="text-base font-medium">No projects yet.</p>
-          <p className="mt-2 text-sm text-black/75">
+          <p className="mt-2 text-sm text-muted">
             Be the first to share an open source repository.{" "}
-            <Link href="/submit-project" className="link font-medium">
+            <Link href={route("projects.submit")} className="link font-medium">
               Submit a project
             </Link>
           </p>
@@ -145,6 +149,17 @@ export default async function Projects() {
               </Link>
             </div>
           </>
+        <Suspense
+          fallback={
+            <ProjectsFallback projects={projects} languages={languages} />
+          }
+        >
+          <ProjectsBrowser
+            projects={projects}
+            languages={languages}
+            topics={topics}
+          />
+        </Suspense>
       )}
     </div>
   );

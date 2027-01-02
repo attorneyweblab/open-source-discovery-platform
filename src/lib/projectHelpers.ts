@@ -2,10 +2,9 @@
 // which would add the whole project list to the page's JavaScript.
 import { helpTypeLabels, helpTypes, type HelpType } from "@/lib/listingRules";
 import { siteUrl } from "@/lib/site";
+import { route } from "@/routes.generated";
 
-export type { HelpType } from "@/lib/listingRules";
-
-export const issueGroups = ["beginner", "helpWanted"] as const;
+const issueGroups = ["beginner", "helpWanted"] as const;
 
 export type IssueGroup = (typeof issueGroups)[number];
 
@@ -99,7 +98,7 @@ export function filterProjects(
 }
 
 export function getProjectPath(project: Pick<Project, "slug">): string {
-  return `/projects/${project.slug}`;
+  return route("projects.$slug", { slug: project.slug });
 }
 
 // Shared by the projects list and each project's own page, so both give

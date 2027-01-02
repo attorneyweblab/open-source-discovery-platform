@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  contributingGuideUrl,
   feedAlternates,
+  goodFirstIssuesUrl,
   listingIssueUrl,
+  maintainerUrl,
   repoUrl,
   sharedOpenGraph,
 } from "@/lib/site";
@@ -32,7 +35,7 @@ export default function FaqPage() {
         </p>
       </div>
 
-      <div className="mx-auto max-w-2xl divide-y divide-black/10 rounded-lg border border-black/10 bg-white px-6">
+      <div className="mx-auto max-w-2xl divide-y divide-border rounded-lg border border-border bg-card px-6">
         <section className="py-6">
           <h2 className="mt-0">What is this site?</h2>
           <p>
@@ -144,14 +147,11 @@ export default function FaqPage() {
           <h2 className="mt-0">Can I help build this site?</h2>
           <p>
             Yes! Read the{" "}
-            <a className="link" href={`${repoUrl}/blob/main/CONTRIBUTING.md`}>
+            <a className="link" href={contributingGuideUrl}>
               contributing guide
             </a>{" "}
             and pick one of the site&apos;s{" "}
-            <a
-              className="link"
-              href={`${repoUrl}/issues?q=is%3Aopen+label%3A%22good+first+issue%22`}
-            >
+            <a className="link" href={goodFirstIssuesUrl}>
               good first issues
             </a>
             .
@@ -165,7 +165,7 @@ export default function FaqPage() {
               Open an issue in the site&apos;s GitHub repository
             </a>
             . Without a GitHub account, go to{" "}
-            <a className="link" href="https://github.com/hannahro15">
+            <a className="link" href={maintainerUrl}>
               github.com/hannahro15
             </a>
             , which links to LinkedIn.
@@ -175,22 +175,20 @@ export default function FaqPage() {
 
       <section
         id="support"
-        className="mx-auto mt-8 max-w-2xl rounded-lg border border-black/10 bg-white p-6"
+        className="mx-auto mt-8 max-w-2xl rounded-lg border border-border bg-card p-6"
       >
         <h2 className="mt-0">Support hannahro15&apos;s open source work</h2>
         <p className="mb-3">
-          Open Source Discovery Platform is free, with no ads or tracking, and
-          run by one person in their spare time. If it&apos;s helped you, you can
-          sponsor hannahro15 on GitHub. Sponsorship is shared across all of
-          hannahro15&apos;s open source projects, not just this one.
+          Open Source Discovery Platform is free, with no ads or tracking.
+          It&apos;s run by one person, hannahro15, the site owner, in their
+          spare time. If it&apos;s helped you, you can sponsor hannahro15 on
+          GitHub. Sponsorship supports the time hannahro15 spends on all their
+          open source work, not just this project.
         </p>
         <p className="mb-4">
           Sponsoring doesn&apos;t affect which projects are listed.
         </p>
-        <a
-          className="btn focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          href="https://github.com/sponsors/hannahro15"
-        >
+        <a className="btn" href="https://github.com/sponsors/hannahro15">
           Sponsor hannahro15
         </a>
       </section>
