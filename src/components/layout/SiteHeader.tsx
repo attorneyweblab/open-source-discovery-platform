@@ -20,9 +20,9 @@ export function SiteHeader() {
       >
         Skip to main content
       </a>
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-[12px] px-[24px] max-md:noscript:flex-wrap max-md:noscript:gap-y-3">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-[12px] px-[24px] max-lg:noscript:flex-wrap max-md:noscript:gap-y-3">
         <Link
-          className={`${focusClassName} flex min-w-0 items-center gap-[10px] text-base font-bold md:text-lg`}
+          className={`${focusClassName} flex min-w-0 items-center gap-[10px] text-base font-bold lg:text-lg`}
           href="/"
         >
           <Image
@@ -36,7 +36,7 @@ export function SiteHeader() {
         </Link>
         <nav
           aria-label="Main"
-          className="hidden gap-6 md:flex noscript:flex max-md:noscript:w-full max-md:noscript:flex-wrap"
+          className="hidden gap-6 lg:flex noscript:flex max-lg:noscript:w-full max-lg:noscript:flex-wrap"
         >
           {/* Reading the URL needs Suspense so routes still prerender with
               Cache Components. The fallback shows the same links. */}
