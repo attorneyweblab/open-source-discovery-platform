@@ -46,7 +46,7 @@ export function BeforeYouStart({
   ].filter(Boolean);
 
   return (
-    <section aria-labelledby="before-you-start" className="mt-10">
+    <section aria-labelledby="before-you-start" className="rounded-xl border border-border bg-card p-5 shadow-sm">
       <h2
         id="before-you-start"
         className="m-0 text-xl font-semibold text-heading"
@@ -55,7 +55,7 @@ export function BeforeYouStart({
       </h2>
       <ol
         role="list"
-        className="mt-4 list-none divide-y divide-border rounded-xl border border-border bg-card px-5"
+        className="mt-4 list-none divide-y divide-border"
       >
         {steps.map((step, index) => (
           <li key={index} className="flex gap-4 py-4">
