@@ -13,7 +13,11 @@ import {
   getProjectTopics,
   type Project,
 } from "@/lib/projects";
-import { feedAlternates, sharedOpenGraph } from "@/lib/site";
+import {
+  feedAlternates,
+  listingIssueUrl,
+  sharedOpenGraph,
+} from "@/lib/site";
 
 const title = "Browse small open source projects that need contributors";
 const description =
@@ -78,8 +82,7 @@ export default async function Projects() {
       <div className="page-header">
         <h1>Browse small open source projects</h1>
         <p className="mx-auto max-w-2xl text-black/75">
-          Browse open source projects and filter by language, topic, and kind of
-          help.{" "}
+          Pick a project that suits you and start with a good first issue.{" "}
           <Link href="/new-to-open-source" className="link font-medium">
             New to open source?
           </Link>
@@ -96,21 +99,52 @@ export default async function Projects() {
           </p>
         </div>
       ) : (
-        <Suspense
-          fallback={
-            <ProjectsFallback
+          <>
+          <Suspense
+            fallback={
+              <ProjectsFallback
+                projects={projects}
+                languages={languages}
+                topics={topics}
+              />
+            }
+          >
+            <ProjectsBrowser
               projects={projects}
               languages={languages}
               topics={topics}
             />
-          }
-        >
-          <ProjectsBrowser
-            projects={projects}
-            languages={languages}
-            topics={topics}
-          />
-        </Suspense>
+          </Suspense>
+            <div className="mx-auto mt-10 max-w-2xl rounded-lg border border-black/10 bg-white p-6 text-center">
+              <p className="text-sm text-slate-700">
+                Is your project listed?{" "}
+                <a
+                  href={listingIssueUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link font-medium"
+                >
+                  Change or remove it
+                </a>{" "}
+                or{" "}
+                <a
+                  href={listingIssueUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link font-medium"
+                >
+                  Report a listing
+                </a>{" "}
+                <span className="text-xs text-slate-500">(opens GitHub)</span>
+              </p>
+              <Link
+                href="/submit-project"
+                className="btn-outline mt-4 inline-flex"
+              >
+                Submit a project
+              </Link>
+            </div>
+          </>
       )}
     </div>
   );
