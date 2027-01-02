@@ -121,7 +121,6 @@ export async function ProjectDetails({
           <div className="mt-8 border-y border-border py-5">
             <ProjectLinks project={project} />
           </div>
-          <BeforeYouStart project={project} guides={guides} />
         </div>
 
         <aside
@@ -148,6 +147,7 @@ export async function ProjectDetails({
             </NewTabLink>
           </p>
         </aside>
+        <BeforeYouStart project={project} guides={guides} />
       </div>
     </>
   );
