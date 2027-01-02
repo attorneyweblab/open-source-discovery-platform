@@ -18,7 +18,7 @@ import { route } from "@/routes.generated";
 
 const title = "Browse small open source projects that need contributors";
 const description =
-  "Browse small open source projects that need help. Filter by language, topic and kind of help, then pick a good first issue and start contributing.";
+  "Browse small open source projects that need help. Filter by language and kind of help, then pick a good first issue and start contributing.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -77,8 +77,8 @@ export default async function Projects() {
       <div className="page-header">
         <h1>Browse small open source projects</h1>
         <p>
-          Browse open source projects and filter by language, topic, and kind of
-          help.{" "}
+          Pick a project that suits you and start with a good first
+          issue.{" "}
           <Link href={route("first-pr")} className="link font-medium">
             New to open source?
           </Link>
@@ -95,17 +95,28 @@ export default async function Projects() {
           </p>
         </div>
       ) : (
-        <Suspense
-          fallback={
-            <ProjectsFallback projects={projects} languages={languages} />
-          }
-        >
-          <ProjectsBrowser
-            projects={projects}
-            languages={languages}
-            topics={topics}
-          />
-        </Suspense>
+        <>
+          <Suspense
+            fallback={
+              <ProjectsFallback projects={projects} languages={languages} />
+            }
+          >
+            <ProjectsBrowser
+              projects={projects}
+              languages={languages}
+              topics={topics}
+            />
+          </Suspense>
+          <div className="mt-8 rounded-lg border border-border bg-card p-4 text-muted">
+            <p>
+              Is your project listed?{" "}
+              <a href={listingIssueUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">Change or remove it</a>
+              {" · "}
+              <a href={listingIssueUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">Report a listing (opens GitHub)</a>
+            </p>
+            <Link href={route("projects.submit")} className="btn-outline mt-4 inline-flex">Submit a project</Link>
+          </div>
+        </>
       )}
     </div>
   );
