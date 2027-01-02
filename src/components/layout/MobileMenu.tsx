@@ -36,7 +36,7 @@ export function MobileMenu({ linkClassName }: MobileMenuProps) {
 
   return (
     <div
-      className="shrink-0 md:hidden noscript:hidden"
+      className="shrink-0 lg:hidden noscript:hidden"
       onKeyDown={handleKeyDown}
     >
       <button

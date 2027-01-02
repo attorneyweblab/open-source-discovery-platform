@@ -16,8 +16,6 @@ const links = [
   { href: `${repoUrl}/blob/main/CODE_OF_CONDUCT.md`, label: "Code of Conduct" },
   { href: listingIssueUrl, label: "Report a listing" },
   { href: "/faq#support", label: "Sponsor" },
-  // Keep this link here until it moves to the navbar in #177.
-  { href: "/guidelines", label: "What can be listed" },
 ] as const;
 
 const linkClassName =
